@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KICKS DROP — Product</title>
+
+  <!-- If we arrived through a page wipe, keep the red panel covering the screen from the first moment -->
+  <script>if (sessionStorage.getItem('wipeLabel')) document.documentElement.classList.add('is-wiping');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="grain"></div>
+
+  <header class="nav">
+    <a href="index.html" class="logo" data-wipe="KICKS DROP">KD<span>.</span></a>
+    <div class="nav-right">
+      <p class="nav-date">DROP 001 — 01.01.2027</p>
+      <a href="#" class="cart" aria-label="Cart">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>
+        </svg>
+        <span class="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- product.js fills in everything with data-fill="..." based on the URL (?color=...) -->
+  <main class="product">
+
+    <section class="p-stage">
+      <h2 class="p-ghost" data-fill="name"></h2>
+      <div class="p-shoe-wrap">
+        <img src="image/shoe.png" alt="" class="p-shoe">
+      </div>
+    </section>
+
+    <section class="p-info">
+      <a href="index.html" class="p-back" data-wipe="KICKS DROP">← BACK TO DROP</a>
+      <p class="p-kicker">DROP 001 / <span data-fill="num"></span></p>
+      <h1 class="p-name" data-fill="name"></h1>
+      <p class="p-price" data-fill="price"></p>
+      <p class="p-desc" data-fill="desc"></p>
+
+      <div class="p-sizes-head">
+        <span>SELECT SIZE (EU)</span>
+        <span class="p-size-msg"></span>
+      </div>
+      <div class="p-sizes">
+        <button>40</button><button>41</button><button>42</button><button>43</button>
+        <button>44</button><button>45</button><button>46</button>
+      </div>
+
+      <button class="p-add">
+        <span class="p-add-tick"></span>   <!-- the Lottie tick plays in here -->
+        <span class="p-add-label">ADD TO CART</span>
+      </button>
+      <p class="p-note">DELIVERY IN 2–4 WORKING DAYS ✦ ONE PAIR PER CUSTOMER</p>
+
+      <div class="p-others">
+        <p>OTHER COLORWAYS</p>
+        <div class="p-others-list"></div>   <!-- filled by product.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- the red page-transition panel -->
+  <div class="page-wipe"><div class="wipe-mask"><span class="wipe-text"></span></div></div>
+
+  <!-- custom cursor circle -->
+  <div class="cursor-wrap js-cursor-wrap">
+    <div class="cursor js-cursor">
+      <svg height="60" width="60" class="circle">
+        <circle cx="30" cy="30" r="26" stroke="#fff" stroke-width=".8" fill="transparent" />
+      </svg>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <!-- Lottie player (plays the tick animation) + confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie_light.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js"></script>
+  <script src="shared.js"></script>
+  <script src="product.js"></script>
+</body>
+</html>

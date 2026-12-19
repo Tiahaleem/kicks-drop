@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KICKS DROP — Drop 001</title>
+
+  <!-- If we arrived through a page wipe, keep the red panel covering the screen from the first moment -->
+  <script>if (sessionStorage.getItem('wipeLabel')) document.documentElement.classList.add('is-wiping');</script>
+
+  <!-- Fonts: Anton (big display font) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- film grain texture over the whole page -->
+  <div class="grain"></div>
+
+  <!-- red bar at the top that fills as you scroll (pure CSS) -->
+  <div class="scroll-progress"></div>
+
+  <!-- ===================== 1. PRELOADER ===================== -->
+  <div class="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-count"><span class="count">0</span><sup>%</sup></div>
+      <div class="preloader-bar"><span></span></div>
+      <p class="preloader-label">LOADING DROP 001</p>
+    </div>
+  </div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav">
+    <a href="#" class="logo">KD<span>.</span></a>
+    <div class="nav-right">
+      <p class="nav-date">DROP 001 — 01.01.2027</p>
+      <a href="#" class="cart" aria-label="Cart">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>
+        </svg>
+        <span class="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================== 2. HERO ===================== -->
+  <section class="hero">
+    <div class="spotlight"></div>
+    <h2 class="bg-text">DROP 001</h2>
+    <h1 class="hero-title">KICKS DROP</h1>
+    <div class="hero-shoe-wrap">
+      <img src="image/shoe.png" alt="Red sneaker" class="hero-shoe">
+    </div>
+    <!-- Magnetic button with sound by Gabriel Norman (CodePen) -->
+    <button class="cerchio trigger-audio" data-dist="10">COP NOW</button>
+    <p class="scroll-hint">SCROLL <span>↓</span></p>
+  </section>
+
+  <!-- ===================== 3. MARQUEE BANDS ===================== -->
+  <div class="marquee-wrap">
+    <div class="marquee marquee-back">
+      <div class="marquee-track">
+        <span>BUILT TO FLY ✦ FLYKNIT ✦ FREE SOLE ✦ BUILT TO FLY ✦ FLYKNIT ✦ FREE SOLE ✦&nbsp;</span>
+        <span>BUILT TO FLY ✦ FLYKNIT ✦ FREE SOLE ✦ BUILT TO FLY ✦ FLYKNIT ✦ FREE SOLE ✦&nbsp;</span>
+      </div>
+    </div>
+    <div class="marquee marquee-front">
+      <div class="marquee-track">
+        <span>LIMITED PAIRS ✦ DROP 001 ✦ 01.01.2027 ✦ LIMITED PAIRS ✦ DROP 001 ✦ 01.01.2027 ✦&nbsp;</span>
+        <span>LIMITED PAIRS ✦ DROP 001 ✦ 01.01.2027 ✦ LIMITED PAIRS ✦ DROP 001 ✦ 01.01.2027 ✦&nbsp;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 4. ANATOMY (pinned scroll scene) ===================== -->
+  <section class="anatomy">
+    <!-- the white "flood" that grows from the centre -->
+    <div class="flood">
+      <div class="giant-text">FLYKNIT ✦ FREE SOLE ✦ BUILT TO FLY ✦ FLYKNIT ✦</div>
+    </div>
+
+    <div class="anatomy-title">
+      <small>( 02 )</small>
+      <h2>ANATOMY<br>OF A DROP</h2>
+    </div>
+
+    <!-- the shoe + its labels move together -->
+    <div class="anatomy-shoe">
+      <img src="image/shoe.png" alt="Red sneaker, side view">
+
+      <div class="hotspot right" style="--x:74%; --y:12%;">
+        <span class="dot"></span><span class="line"></span>
+        <p class="label"><small>01</small>SOCK-FIT COLLAR</p>
+      </div>
+      <div class="hotspot left" style="--x:38%; --y:38%;">
+        <span class="dot"></span><span class="line"></span>
+        <p class="label"><small>02</small>LACE LOCKDOWN</p>
+      </div>
+      <div class="hotspot left" style="--x:22%; --y:76%;">
+        <span class="dot"></span><span class="line"></span>
+        <p class="label"><small>03</small>FLYKNIT UPPER</p>
+      </div>
+      <div class="hotspot right" style="--x:86%; --y:62%;">
+        <span class="dot"></span><span class="line"></span>
+        <p class="label"><small>04</small>FREE SOLE</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. COLORWAYS (horizontal scroll) ===================== -->
+  <section class="colorways">
+    <div class="cw-track">
+
+      <div class="cw-intro">
+        <small>( 03 )</small>
+        <h2>PICK YOUR<br><span>COLORWAY.</span></h2>
+        <p>Five colourways. One drop. Keep scrolling →</p>
+      </div>
+
+      <!-- every card uses the SAME shoe.png — the colour comes from a CSS filter.
+           Each card is a link to product.html, and data-wipe="..." is the text shown in the red wipe -->
+      <a href="product.html?color=blood-red" data-wipe="BLOOD RED" class="cw-card" style="--tint:#ff1e1e; --filter:none;">
+        <span class="cw-num">01</span>
+        <div class="cw-shoe-wrap"><img src="image/shoe.png" alt="Blood Red colourway" class="cw-shoe"></div>
+        <div class="cw-info"><h3>BLOOD RED</h3><p>₦185,000</p></div>
+      </a>
+
+      <a href="product.html?color=ice-blue" data-wipe="ICE BLUE" class="cw-card" style="--tint:#2b7bff; --filter:hue-rotate(205deg) saturate(1.1);">
+        <span class="cw-num">02</span>
+        <div class="cw-shoe-wrap"><img src="image/shoe.png" alt="Ice Blue colourway" class="cw-shoe"></div>
+        <div class="cw-info"><h3>ICE BLUE</h3><p>₦185,000</p></div>
+      </a>
+
+      <a href="product.html?color=toxic-green" data-wipe="TOXIC GREEN" class="cw-card" style="--tint:#2fff5a; --filter:hue-rotate(105deg) saturate(1.2);">
+        <span class="cw-num">03</span>
+        <div class="cw-shoe-wrap"><img src="image/shoe.png" alt="Toxic Green colourway" class="cw-shoe"></div>
+        <div class="cw-info"><h3>TOXIC GREEN</h3><p>₦190,000</p></div>
+      </a>
+
+      <a href="product.html?color=sunset" data-wipe="SUNSET" class="cw-card" style="--tint:#ff8a1e; --filter:hue-rotate(55deg) saturate(1.5) brightness(1.15);">
+        <span class="cw-num">04</span>
+        <div class="cw-shoe-wrap"><img src="image/shoe.png" alt="Sunset colourway" class="cw-shoe"></div>
+        <div class="cw-info"><h3>SUNSET</h3><p>₦200,000</p></div>
+      </a>
+
+      <a href="product.html?color=ghost" data-wipe="GHOST" class="cw-card" style="--tint:#bdbdbd; --filter:grayscale(1) brightness(1.15) contrast(1.05);">
+        <span class="cw-num">05</span>
+        <div class="cw-shoe-wrap"><img src="image/shoe.png" alt="Ghost colourway" class="cw-shoe"></div>
+        <div class="cw-info"><h3>GHOST</h3><p>₦210,000</p></div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ===================== 5b. FRAME SEQUENCE (Apple-style scroll "video") =====================
+       120 images in the frames/ folder. JS draws the right one on the canvas as you scroll. -->
+  <section class="sequence">
+    <canvas class="seq-canvas"></canvas>
+
+    <div class="seq-captions">
+      <h2 class="seq-cap">360° OF<br><span>PURE KNIT.</span></h2>
+      <h2 class="seq-cap">NOTHING<br><span>WASTED.</span></h2>
+      <h2 class="seq-cap">NOW LOOK<br><span>CLOSER.</span></h2>
+    </div>
+
+    <p class="seq-counter">FRAME <span class="seq-frame">001</span> / 120</p>
+    <p class="seq-loading">LOADING FRAMES <span class="seq-pct">0</span>%</p>
+  </section>
+
+  <!-- ===================== 6. SPIN IT (real 3D shoe) ===================== -->
+  <section class="spin">
+    <h2 class="spin-ghost">360°</h2>
+
+    <div class="spin-head">
+      <small>( 04 )</small>
+      <h2>SPIN <span>IT.</span></h2>
+      <p>DRAG TO ROTATE ✦ CHECK UNDER THE SOLE</p>
+    </div>
+
+    <!-- model-viewer = Google's 3D viewer. Works a bit like an <img> tag -->
+    <model-viewer
+      id="shoe3d"
+      src="models/shoe.glb"
+      alt="3D model of a sneaker you can rotate"
+      camera-controls
+      disable-zoom
+      auto-rotate
+      auto-rotate-delay="1500"
+      rotation-per-second="25deg"
+      variant-name="street"
+      camera-orbit="-30deg 75deg 80%"
+      interaction-prompt="auto"
+      shadow-intensity="1.2"
+      shadow-softness="0.8"
+      exposure="1.1"
+      environment-image="neutral"
+      ar
+      ar-modes="webxr scene-viewer quick-look">
+
+      <!-- our own red loading bar (replaces the default one) -->
+      <div class="mv-progress" slot="progress-bar"><span></span></div>
+
+      <!-- our own AR button (only shows on phones that support AR) -->
+      <button class="ar-btn" slot="ar-button">VIEW IN YOUR ROOM</button>
+    </model-viewer>
+
+    <!-- colour buttons: each one switches a variant built into the 3D file -->
+    <div class="variant-btns">
+      <button data-variant="street" class="active" style="--swatch:#161616; --ring:#ff3b3b;"><i></i>STREET</button>
+      <button data-variant="midnight" style="--swatch:#1676b8;"><i></i>MIDNIGHT</button>
+      <button data-variant="beach" style="--swatch:#e3b2b2;"><i></i>BEACH</button>
+    </div>
+
+    <p class="credit">3D model © 2021 Shopify — CC BY 4.0</p>
+  </section>
+
+  <!-- ===================== 6b. THE SPECS (CSS-ONLY scroll animations — no JavaScript!) ===================== -->
+  <section class="specs">
+    <p class="specs-kicker">( 05 ) &nbsp; THE SPECS</p>
+
+    <!-- fills with red as you scroll past it -->
+    <h2 class="fill-text">EVERY STEP<br>FEELS LIGHTER.</h2>
+
+    <!-- each card rises in as it enters the screen -->
+    <div class="spec-grid">
+      <div class="spec"><span class="spec-num">198<small>G</small></span><p>WEIGHT (SIZE 42)</p></div>
+      <div class="spec"><span class="spec-num">8<small>MM</small></span><p>HEEL-TO-TOE DROP</p></div>
+      <div class="spec"><span class="spec-num">360<small>°</small></span><p>FLYKNIT WRAP</p></div>
+      <div class="spec"><span class="spec-num">500</span><p>PAIRS. EVER.</p></div>
+    </div>
+
+    <!-- zooms in from blurry, gets sharp, then drifts away -->
+    <div class="specs-shoe"><img src="image/shoe.png" alt="Red sneaker"></div>
+  </section>
+
+  <!-- ===================== 7. COUNTDOWN ===================== -->
+  <section class="countdown">
+    <h2 class="cd-ghost">001</h2>
+    <p class="cd-kicker">( 06 ) &nbsp; DROP 001 GOES LIVE IN</p>
+
+    <div class="cd-grid">
+      <div class="cd-unit"><div class="cd-num" data-unit="days"></div><span>DAYS</span></div>
+      <div class="cd-unit"><div class="cd-num" data-unit="hours"></div><span>HOURS</span></div>
+      <div class="cd-unit"><div class="cd-num" data-unit="mins"></div><span>MINUTES</span></div>
+      <div class="cd-unit"><div class="cd-num" data-unit="secs"></div><span>SECONDS</span></div>
+    </div>
+
+    <button class="cerchio trigger-audio" data-dist="8">COP NOW</button>
+    <p class="cd-small">LIMITED TO 500 PAIRS. ONE PER CUSTOMER.</p>
+  </section>
+
+  <!-- ===================== 8. DON'T SLEEP ON IT (letters run from the mouse) ===================== -->
+  <section class="sleep">
+    <p class="sleep-kicker">( 07 ) &nbsp; LAST CALL</p>
+    <h2 class="sleep-text">
+      <span class="sleep-line">DON'T SLEEP</span>
+      <span class="sleep-line">ON IT<span class="dot">.</span></span>
+    </h2>
+    <!-- <p class="sleep-hint">MOVE YOUR MOUSE OVER THE LETTERS</p> -->
+  </section>
+
+  <footer class="footer">
+    <p>KICKS DROP © 2027</p>
+    <!-- <p>DEMO PROJECT — NOT A REAL STORE</p> -->
+  </footer>
+
+  <!-- the red page-transition panel -->
+  <div class="page-wipe"><div class="wipe-mask"><span class="wipe-text"></span></div></div>
+
+  <!-- hover sound for the COP NOW buttons -->
+  <audio id="sound-hover" style="display:none;" preload="auto">
+    <source src="https://gnrm.se/norman/dist/upload/hover-sound.ogg">
+  </audio>
+
+  <!-- custom cursor circle -->
+  <div class="cursor-wrap js-cursor-wrap">
+    <div class="cursor js-cursor">
+      <svg height="60" width="60" class="circle">
+        <circle cx="30" cy="30" r="26" stroke="#fff" stroke-width=".8" fill="transparent" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Libraries first, then our own script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+  <script src="shared.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

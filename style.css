@@ -1,0 +1,1305 @@
+/* =========================================================
+   KICKS DROP — styles
+   ========================================================= */
+
+:root {
+  --red: #ff1e1e;
+  --black: #050505;
+  --paper: #f1efe9;
+  --display: 'Anton', 'Impact', 'Helvetica', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+/* needed for Lenis smooth scrolling */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+
+body {
+  font-family: 'Helvetica', Arial, sans-serif;
+  background: var(--black);
+  color: #fff;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: none; }
+
+/* ===== FILM GRAIN ===== */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.8s steps(5) infinite;
+}
+
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-3%, 2%); }
+  40%  { transform: translate(2%, -3%); }
+  60%  { transform: translate(-2%, -1%); }
+  80%  { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ===== 1. PRELOADER ===== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--red);
+  color: var(--black);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.preloader-inner { width: min(520px, 80vw); }
+
+.preloader-count {
+  font-family: var(--display);
+  font-size: clamp(90px, 18vw, 220px);
+  line-height: 1;
+}
+
+.preloader-count sup { font-size: 0.3em; vertical-align: top; }
+
+.preloader-bar {
+  height: 3px;
+  background: rgba(0, 0, 0, 0.2);
+  margin: 18px 0 12px;
+}
+
+.preloader-bar span {
+  display: block;
+  height: 100%;
+  background: var(--black);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.preloader-label {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+/* ===== NAV ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 5vw;
+  mix-blend-mode: difference;   /* auto-flips colour on light sections */
+  color: #fff;
+}
+
+.logo {
+  font-family: var(--display);
+  font-size: 28px;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.logo span { color: var(--red); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+/* cart icon + number */
+.cart {
+  position: relative;
+  display: flex;
+  color: #fff;
+}
+
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #fff;
+  color: #000;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-date {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* ===== 2. HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  visibility: hidden;          /* shown by JS once the intro starts */
+  --mx: 50%;
+  --my: 50%;
+}
+
+/* soft red light that follows the mouse */
+.spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(500px circle at var(--mx) var(--my), rgba(255, 30, 30, 0.16), transparent 70%);
+}
+
+.bg-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 24vw;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 30, 30, 0.28);
+  z-index: 0;
+}
+
+.hero-title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(56px, 10vw, 150px);
+  line-height: 1;
+  letter-spacing: 2px;
+  margin: 0;
+  z-index: 2;
+}
+
+.hero-shoe-wrap {
+  z-index: 1;
+  margin: -10px 0 24px;
+}
+
+.hero-shoe {
+  width: min(520px, 80vw, 48vh);
+  filter: drop-shadow(0 30px 40px rgba(255, 30, 30, 0.4));
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 5vw;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #888;
+}
+
+.scroll-hint span {
+  display: inline-block;
+  animation: bob 1.4s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% { transform: translateY(5px); }
+}
+
+/* ===== 3. MARQUEE BANDS ===== */
+.marquee-wrap {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marquee {
+  position: absolute;
+  width: 120%;
+  left: -10%;
+  overflow: hidden;
+  padding: 16px 0;
+}
+
+.marquee-front {
+  background: var(--red);
+  color: var(--black);
+  transform: rotate(-3deg);
+  z-index: 2;
+}
+
+.marquee-back {
+  background: transparent;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+  color: #444;
+  transform: rotate(3deg);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+
+.marquee-back .marquee-track { animation-direction: reverse; }
+
+.marquee-track span {
+  font-family: var(--display);
+  font-size: clamp(28px, 4vw, 52px);
+  white-space: nowrap;
+  letter-spacing: 2px;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* ===== 4. ANATOMY ===== */
+.anatomy {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.flood {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  clip-path: circle(0% at 50% 50%);
+  z-index: 0;
+}
+
+.giant-text {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  margin-top: -0.55em;
+  font-family: var(--display);
+  font-size: 26vw;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(0, 0, 0, 0.1);
+}
+
+.anatomy-title {
+  position: absolute;
+  top: 100px;
+  left: 5vw;
+  z-index: 3;
+  mix-blend-mode: difference;
+  color: #fff;
+}
+
+.anatomy-title small,
+.cw-intro small {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.anatomy-title h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 72px);
+  line-height: 1;
+  margin: 8px 0 0;
+}
+
+.anatomy-shoe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(560px, 58vw, 60vh);
+  z-index: 2;
+}
+
+.anatomy-shoe img {
+  width: 100%;
+  filter: drop-shadow(0 40px 40px rgba(0, 0, 0, 0.35));
+}
+
+/* hotspot = dot + line + label */
+.hotspot {
+  --len: 130px;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0;
+  height: 0;
+}
+
+.dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.dot::after {                    /* pulsing ring */
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--red);
+  animation: pulse 1.6s ease-out infinite;
+}
+
+@keyframes pulse {
+  from { transform: scale(0.6); opacity: 1; }
+  to   { transform: scale(1.8); opacity: 0; }
+}
+
+.line {
+  position: absolute;
+  top: 0;
+  height: 1.5px;
+  width: var(--len);
+  background: #111;
+}
+
+.right .line { left: 12px; transform-origin: left; }
+.left  .line { right: 12px; transform-origin: right; }
+
+.label {
+  position: absolute;
+  top: -15px;
+  margin: 0;
+  white-space: nowrap;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #111;
+}
+
+.label small {
+  display: block;
+  color: var(--red);
+  font-size: 11px;
+}
+
+.right .label { left: calc(var(--len) + 22px); }
+.left  .label { right: calc(var(--len) + 22px); text-align: right; }
+
+/* ===== 5. COLORWAYS ===== */
+.colorways {
+  background: var(--paper);
+  color: #111;
+  overflow: hidden;
+}
+
+.cw-track {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 100vh;
+  width: max-content;
+  padding: 0 8vw;
+}
+
+.cw-intro {
+  flex-shrink: 0;
+  width: min(520px, 80vw);
+}
+
+.cw-intro h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(56px, 8vw, 120px);
+  line-height: 0.95;
+  margin: 10px 0 18px;
+}
+
+.cw-intro h2 span { color: var(--red); }
+
+.cw-intro p {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 13px;
+  color: #555;
+}
+
+.cw-card {
+  position: relative;
+  flex-shrink: 0;
+  width: min(420px, 78vw);
+  height: min(560px, 72vh);
+  padding: 28px;
+  border-radius: 24px;
+  overflow: hidden;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--tint) 38%, transparent), transparent 65%),
+    #0d0d0d;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cw-num {
+  font-family: var(--display);
+  font-size: 90px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+}
+
+.cw-shoe-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cw-shoe {
+  width: 112%;
+  filter: var(--filter) drop-shadow(0 25px 30px color-mix(in srgb, var(--tint) 50%, transparent));
+}
+
+.cw-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.cw-info h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 34px;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.cw-info p {
+  margin: 0;
+  font-weight: 700;
+  color: var(--tint);
+}
+
+/* ===== 5b. FRAME SEQUENCE (Apple-style) ===== */
+.sequence {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 55%, rgba(255, 30, 30, 0.16), transparent 60%), var(--black);
+}
+
+.seq-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* dark fade on the left so the captions stay readable over the shoe */
+.sequence::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(5, 5, 5, 0.85), rgba(5, 5, 5, 0) 40%);
+}
+
+.seq-captions {
+  position: absolute;
+  left: 5vw;
+  bottom: 10vh;
+  z-index: 2;
+}
+
+/* all 3 captions sit in the same spot; GSAP swaps them */
+.seq-cap {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(40px, 5vw, 84px);
+  line-height: 0.95;
+  white-space: nowrap;
+  opacity: 0;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+}
+
+.seq-cap span { color: var(--red); }
+
+.seq-counter,
+.seq-loading {
+  position: absolute;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #777;
+  font-variant-numeric: tabular-nums;
+}
+
+.seq-counter { right: 5vw; bottom: 10vh; z-index: 2; }
+.seq-loading { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+/* ===== 6. SPIN IT (3D shoe) ===== */
+.spin {
+  position: relative;
+  min-height: 100vh;
+  padding: 96px 5vw 40px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 60%, rgba(255, 30, 30, 0.18), transparent 60%), var(--black);
+}
+
+.spin-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 40vw;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.spin-head {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.spin-head small,
+.spin-head p {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #999;
+}
+
+.spin-head h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(56px, 8vw, 120px);
+  line-height: 1;
+  margin: 10px 0;
+}
+
+.spin-head h2 span { color: var(--red); }
+.spin-head p { margin: 0; }
+
+model-viewer {
+  position: relative;
+  z-index: 1;
+  width: min(1000px, 100%);
+  height: 54vh;
+  min-height: 340px;
+  background: transparent;
+  --poster-color: transparent;
+  cursor: grab;
+}
+
+model-viewer:active { cursor: grabbing; }
+
+/* loading bar */
+.mv-progress {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 200px;
+  height: 2px;
+  margin-left: -100px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.mv-progress span {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.mv-progress.done { opacity: 0; transition: opacity 0.4s; }
+
+.ar-btn {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 40px;
+  background: #fff;
+  color: var(--black);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.variant-btns {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.variant-btns button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1px solid #333;
+  border-radius: 40px;
+  background: transparent;
+  color: #aaa;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  /* only transition colours: "transition: all" would fight with GSAP's animations */
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+
+.variant-btns button i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--swatch, #777);
+  box-shadow: 0 0 0 2px var(--ring, rgba(255, 255, 255, 0.25));
+}
+
+.variant-btns button:hover { border-color: #777; color: #fff; }
+
+.variant-btns button.active {
+  border-color: var(--red);
+  color: #fff;
+  background: rgba(255, 30, 30, 0.12);
+}
+
+.credit {
+  position: relative;
+  z-index: 1;
+  margin: 24px 0 0;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #555;
+}
+
+/* ===== 6b. THE SPECS =====
+   Everything that MOVES in this section is pure CSS: no GSAP, no JavaScript.
+   The animations are inside @supports at the bottom of this block. */
+.specs {
+  padding: 140px 5vw 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 70px;
+  /* "clip", NOT "hidden": overflow:hidden secretly turns the section into its own
+     scroll box, and then the CSS scroll animations watch the wrong scrollbar */
+  overflow: clip;
+  text-align: center;
+}
+
+.specs-kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #999;
+}
+
+.fill-text {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(56px, 10vw, 170px);
+  line-height: 0.95;
+  color: #fff;                     /* fallback for old browsers */
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  width: min(1100px, 100%);
+}
+
+.spec {
+  padding: 34px 20px;
+  border: 1px solid #222;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #121212, #0a0a0a);
+}
+
+.spec-num {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(48px, 5vw, 80px);
+  line-height: 1;
+  color: var(--red);
+}
+
+.spec-num small { font-size: 0.4em; margin-left: 4px; }
+
+.spec p {
+  margin: 12px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #888;
+}
+
+.specs-shoe img {
+  width: min(700px, 85vw);
+  filter: drop-shadow(0 40px 50px rgba(255, 30, 30, 0.35));
+}
+
+.scroll-progress { display: none; }   /* only shown in browsers that support scroll timelines */
+
+
+/* ---------- THE SCROLL-DRIVEN ANIMATIONS ----------
+   @supports = "only use this if the browser understands it".
+   Older browsers just show everything normally, with no movement. */
+@supports (animation-timeline: view()) {
+
+  /* 1. PROGRESS BAR: scroll() = "use the whole page's scrollbar as the clock" */
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 60;
+    background: var(--red);
+    transform-origin: left;
+    animation: grow-bar linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes grow-bar {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  /* 2. TEXT THAT FILLS WITH RED
+     The text is "see-through" and shows a half-red, half-grey background behind it.
+     As you scroll, the background slides so the red side moves across the letters. */
+  .fill-text {
+    background: linear-gradient(to right, var(--red) 50%, #2a2a2a 50%);
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: fill-red linear both;
+    animation-timeline: view();               /* view() = "use THIS element's trip across the screen as the clock" */
+    animation-range: cover 25% cover 55%;     /* start filling at 25% of its trip, finish at 55% */
+  }
+
+  @keyframes fill-red {
+    to { background-position: 0 0; }
+  }
+
+  /* 3. SPEC CARDS RISE IN, each one a little later than the one before */
+  .spec {
+    animation: rise-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;      /* "entry" = while it's coming onto the screen */
+  }
+
+  .spec:nth-child(2) { animation-range: entry 10% cover 35%; }
+  .spec:nth-child(3) { animation-range: entry 20% cover 40%; }
+  .spec:nth-child(4) { animation-range: entry 30% cover 45%; }
+
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(100px) scale(0.9); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* 4. SHOE: blurry + small + tilted -> sharp in the middle -> drifts off */
+  .specs-shoe img {
+    animation: shoe-pass linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;     /* the WHOLE time it's on screen */
+  }
+
+  @keyframes shoe-pass {
+    0%   { transform: scale(0.5) rotate(-30deg) translateX(-30%); filter: blur(14px) drop-shadow(0 40px 50px rgba(255, 30, 30, 0)); opacity: 0; }
+    50%  { transform: scale(1.05) rotate(0deg) translateX(0); filter: blur(0) drop-shadow(0 40px 50px rgba(255, 30, 30, 0.35)); opacity: 1; }
+    100% { transform: scale(0.85) rotate(12deg) translateX(30%); filter: blur(4px) drop-shadow(0 40px 50px rgba(255, 30, 30, 0)); opacity: 0.2; }
+  }
+}
+
+/* ===== 7. COUNTDOWN ===== */
+.countdown {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 36px;
+  padding: 120px 5vw;
+  overflow: hidden;
+  text-align: center;
+}
+
+.cd-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 48vw;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 30, 30, 0.15);
+  z-index: 0;
+}
+
+.cd-kicker,
+.cd-small {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #999;
+}
+
+.cd-grid {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: clamp(16px, 3vw, 48px);
+}
+
+.cd-unit > span {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--red);
+}
+
+/* each number is a little window; digits roll through it */
+.cd-num {
+  position: relative;
+  width: 1.15em;
+  height: 1.1em;
+  overflow: hidden;
+  font-family: var(--display);
+  font-size: clamp(64px, 11vw, 170px);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-num span {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+
+.countdown .cerchio { z-index: 1; }
+
+/* ===== 8. DON'T SLEEP ON IT ===== */
+.sleep {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  padding: 120px 5vw;
+  text-align: center;
+  overflow: hidden;
+  background: var(--red);
+  color: var(--black);
+}
+
+.sleep-kicker,
+.sleep-hint {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.sleep-text {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(64px, 14vw, 240px);
+  line-height: 0.92;
+  cursor: default;
+}
+
+.sleep-text .sleep-line { display: block; }   /* NOT ".line": the anatomy labels already use that name! */
+.sleep-text .dot { color: #fff; }
+
+/* ===== FOOTER ===== */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 28px 5vw;
+  border-top: 1px solid #222;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #666;
+}
+
+.footer p { margin: 0; }
+
+/* ===== COP NOW MAGNETIC BUTTON ===== */
+.cerchio {
+  position: relative;
+  z-index: 2;
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 30, 30, 0.75);
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  outline: 0;
+  color: var(--red);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: background 0.4s cubic-bezier(0.645, 0.045, 0.355, 1),
+              color 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+.cerchio:hover {
+  background: var(--red);
+  color: #fff;
+}
+
+.cerchio.magnet {
+  border: 2px solid var(--red);
+  box-shadow: 0 0 30px rgba(255, 30, 30, 0.6);
+}
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 100;
+  mix-blend-mode: difference;   /* stays visible on white sections */
+}
+
+.cursor {
+  position: fixed;
+  top: -30px;
+  left: -30px;
+}
+
+.circle {
+  transform: scale(.8);
+  transition: all .2s ease-in-out;
+}
+
+.circle circle { transition: stroke .2s ease-in-out; }
+
+.cursor.active .circle { transform: scale(1.4); }
+.cursor.active .circle circle { stroke: var(--red); }
+
+/* ===== PAGE TRANSITION (red wipe) ===== */
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--red);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden;              /* hidden normally... */
+}
+
+html.is-wiping .page-wipe {
+  visibility: visible;             /* ...but covering the screen when we arrive through a wipe */
+}
+
+.wipe-mask { overflow: hidden; }   /* the text rises out of this invisible box */
+
+.wipe-text {
+  display: block;
+  padding: 0 5vw;
+  font-family: var(--display);
+  font-size: clamp(48px, 10vw, 160px);
+  line-height: 1.15;
+  color: var(--black);
+  text-align: center;
+}
+
+/* colorway cards are links now */
+a.cw-card { text-decoration: none; cursor: pointer; }
+
+/* ===== PRODUCT PAGE ===== */
+.product {
+  --tint: var(--red);
+  --filter: none;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+}
+
+.p-stage {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--tint) 32%, transparent), transparent 62%),
+    #0b0b0b;
+}
+
+.p-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 13vw;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--tint) 35%, transparent);
+  pointer-events: none;
+}
+
+.p-shoe-wrap { position: relative; z-index: 1; }
+
+.p-shoe {
+  width: min(640px, 48vw, 70vh);
+  filter: var(--filter) drop-shadow(0 40px 50px color-mix(in srgb, var(--tint) 45%, transparent));
+}
+
+.p-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 110px 6vw 50px 4vw;
+}
+
+.p-back {
+  align-self: flex-start;
+  color: #888;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  transition: color 0.3s ease;
+}
+
+.p-back:hover { color: #fff; }
+
+.p-kicker,
+.p-sizes-head,
+.p-note,
+.p-others p {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #777;
+}
+
+.p-name {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(56px, 7vw, 110px);
+  line-height: 0.95;
+}
+
+.p-price {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--tint);
+}
+
+.p-desc {
+  margin: 0;
+  max-width: 440px;
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.p-sizes-head {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.p-size-msg { color: var(--red); }
+
+.p-sizes {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.p-sizes button {
+  padding: 14px 0;
+  border: 1px solid #333;
+  border-radius: 10px;
+  background: transparent;
+  color: #ddd;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.p-sizes button:hover { border-color: #777; }
+
+.p-sizes button.selected {
+  background: #fff;
+  border-color: #fff;
+  color: var(--black);
+}
+
+.p-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  border: 0;
+  border-radius: 60px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.p-add:hover { background: #ff4141; }
+.p-add.added,
+.p-add.added:hover { background: #fff; color: var(--black); }
+
+/* the Lottie tick: no width normally, opens up when "added" */
+.p-add-tick {
+  width: 0;
+  height: 40px;
+  margin: -12px 0;
+  transition: width 0.3s ease;
+}
+
+.p-add.added .p-add-tick { width: 40px; }
+
+/* the copy of the shoe that flies into the cart */
+.fly-shoe {
+  position: fixed;
+  z-index: 150;
+  margin: 0;
+  pointer-events: none;
+}
+
+.p-others { margin-top: 10px; }
+.p-others p { margin-bottom: 10px; }
+
+.p-others-list {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.p-other {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #222;
+  background: radial-gradient(circle, color-mix(in srgb, var(--tint) 35%, transparent), transparent 70%), #111;
+  transition: border-color 0.3s ease;
+}
+
+.p-other:hover { border-color: var(--tint); }
+
+.p-other img {
+  width: 88%;
+  filter: var(--filter);
+}
+
+/* ===== PHONES & SMALL SCREENS ===== */
+@media (max-width: 760px) {
+  .nav-date { display: none; }
+  .cursor-wrap { display: none; }            /* no mouse on phones */
+  .anatomy-shoe { width: 58vw; }
+  .hotspot { --len: 10px; }
+  .label { font-size: 9px; letter-spacing: 1px; white-space: normal; width: 70px; top: -12px; }
+  .right .label { left: calc(var(--len) + 16px); }
+  .left  .label { right: calc(var(--len) + 16px); }
+  .cd-grid { flex-wrap: wrap; justify-content: center; }
+  .spec-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer { flex-direction: column; gap: 8px; }
+  .product { grid-template-columns: 1fr; }
+  .p-stage { min-height: 52vh; padding-top: 60px; }
+  .p-shoe { width: 80vw; }
+  .p-info { padding: 30px 6vw 60px; }
+  .p-sizes { grid-template-columns: repeat(4, 1fr); }
+}
